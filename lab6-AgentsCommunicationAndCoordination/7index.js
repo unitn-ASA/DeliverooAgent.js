@@ -1,5 +1,9 @@
 // import child_process in ES module
 import { spawn } from 'child_process';
+import { fileURLToPath } from 'url';
+
+// absolute path, so that this script can be launched from any directory
+const agentPath = fileURLToPath( new URL( './7pickup.js', import.meta.url ) );
 
 /** @typedef {{ id: string, name: string, token: string }} Who */
 
@@ -22,14 +26,10 @@ spawnProcesses( paolo, marco ); // I am paolo and team mate is marco
  */
 function spawnProcesses( me, teamMate ) {
     
-    // marco e083aa6f59e
-    const childProcess = spawn(
-        `node 7pickup \
-        host="https://deliveroojs.rtibdi.disi.unitn.it" \
-        token="${me.token}" \
-        teamId="${teamMate.id}" `,
-        { shell: true }
-    );
+    // host and token are read by DjsConnect() from the environment (HOST, TOKEN)
+    const childProcess = spawn( process.execPath, [ agentPath, '--teamId', teamMate.id ], {
+        env: { ...process.env, HOST: 'https://deliveroojs.bears.disi.unitn.it', TOKEN: me.token }
+    } );
 
     childProcess.stdout.on('data', data => {
         console.log(me.name, '>', data.toString());

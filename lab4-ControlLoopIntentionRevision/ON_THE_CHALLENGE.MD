@@ -11,7 +11,10 @@ style: |
   }
   section {
     font-family: 'Inter', sans-serif;
+    font-size: 24px;
   }
+  li { line-height: 1.15; margin: 0; }
+  p { margin: 0.4em 0; }
   h1 {
     color: var(--color-primary);
   }
@@ -21,10 +24,15 @@ style: |
   strong {
     color: var(--color-accent);
   }
-  code {
-    background: #f4f4f4;
+  section code {
+    background: #e0e0e0;
+    color: #2c2c2c;
     padding: 2px 6px;
     border-radius: 4px;
+  }
+  section pre code {
+    background: transparent;
+    padding: 0;
   }
   pre {
     background: #e8f3ff;
@@ -37,41 +45,50 @@ header: 'First Challenge · [DeliverooAgent.js](https://github.com/unitn-ASA/Del
 
 <!-- _class: lead -->
 
-# First Challenge - May 5th, 2026
+# First Challenge - November 26th, 2026
 
 Testing your agents togheter in the Deliveroo.js environment, no matter the performance or the final results, the goal of this challenge is to test and improve your agents in an environment with multiple agents.
-
-### April 21st support
-### April 22st no class (ICT Days)
 
 Code: [https://github.com/unitn-ASA/DeliverooAgent.js](https://github.com/unitn-ASA/DeliverooAgent.js)
 Deliveroo.js: [https://github.com/unitn-ASA/Deliveroo.js](https://github.com/unitn-ASA/Deliveroo.js)
 
 ---
 
-## `The Scenarios`
-For this first challenge, we will use only maps with tiles of 3 types:
-- `0` black - non walkable tiles 
-- `1` green - spawning tiles
-- `2` red - delivery tiles
-- `3` white - walkable tiles
-- `↑`, `↓`, `←`, `→` arrows - cannot be entered in the opposite direction of the arrow (cannot be entered from the neigbour indicated by the arrow)
+## Scenarios of increasing complexity
 
-Only in the very last scenarios we will try some simple map with crates, still this is not the focus of this first challenge:
-- no `5` or `5!` tiles
-- no crates
+1. Simple:
+    - Player capacity set to infinite (-1)
+    - Tiles `0` black - non walkable tiles , `1` green - spawning tiles, `2` red - delivery tiles, `3` white - walkable tiles
+
+2. Medium:
+    - Player capacity set to infinite (-1)
+    - `↑`, `↓`, `←`, `→` arrows - cannot be entered in the opposite direction of the arrow (cannot be entered from the neigbour indicated by the arrow)
+
+3. Extreme (still not the focus of this first challenge):
+    - Player capacity set to a finite value (`1`, `2`, `3`, ...)
+    - Crates that can be pushed on yellow tiles
+    - Yellow tiles `5` (or `5!` which indicates the crate initial position)
+
+```javascript
+socket.onConfig( ( config ) => {
+    console.log( 'playerCapacity', config.GAME.player.capacity );
+} );`
+```
 
 ---
 
-## `How does it work?`
+## How does it work?
 
-- To enroll to the challenge we will publish a message on moodle;
 - Each team will have the possibility to play with one agent at a time;
 - You will execute your agent from your machine, connecting on https://deliveroojs.bears.disi.unitn.it, please check it works for you;
-- Each scenario will be played for 3-5 minutes each;
-- After each match, only the best teams will be admitted to the next scenario;
+- Each scenario will be played for 3-5 minutes each by all the teams;
+- After each match each team will be assigned with a score based on the position
 
 This is not mandatory for the course, but it is a good opportunity to test your agents in a more realistic environment and also to have fun together!
+
+## Enrollment
+
+To participate in the challenge, please fill the form at this link: https://forms.gle/SES4mZjSyXtpuLYM8
 
 ---
 

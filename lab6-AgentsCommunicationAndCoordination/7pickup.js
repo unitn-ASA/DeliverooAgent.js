@@ -1,7 +1,7 @@
 import { DjsConnect } from "@unitn-asa/deliveroo-js-sdk/client";
 import { ArgumentParser } from "argparse";
 
-const client = DjsConnect() // expect to get host and token from cmd args
+const client = DjsConnect() // host and token from environment variables HOST and TOKEN
 await client.me;
 
 const parser = new ArgumentParser({ description: 'Deliveroo agent' });
@@ -39,7 +39,7 @@ client.onMsg( async (id, name, msg, reply) => {
                     pickupCoordination[msg.parcelId] = id; // parcel is assigned to the other agent
                     reply( true ); // yes, go ahead, you can pickup
                 }
-            } catch { (error) => console.error(error) }
+            } catch (error) { console.error(error) }
         }
     }
 
@@ -63,7 +63,8 @@ client.onSensing( async ({parcels}) => {
         } );
         
         // if I am allowed to pickup and parcel is not assigned to anybody
-        if ( reply ) {
+        // (strict check: on timeout the reply is the string 'timeout', which is truthy)
+        if ( reply === true ) {
             if ( ! pickupCoordination[parcel.id] ) {
                 console.log(`We agreed: I will do the pickup`, parcel.id);
                 pickupCoordination[parcel.id] = client.id; // assign parcel to me
