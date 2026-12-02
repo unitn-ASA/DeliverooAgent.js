@@ -27,7 +27,7 @@ client.onSensing( ( { self } ) => {
     me.score = score
 } )
 const parcels = new Map();
-client.onParcelsSensing( async ( perceived_parcels ) => {
+client.onSensing( async ( { parcels: perceived_parcels } ) => {
     for (const p of perceived_parcels) {
         parcels.set( p.id, p)
     }
@@ -54,7 +54,7 @@ client.onMap( (width, height, tiles) => {
 /**
  * Options generation and filtering function
  */
-client.onParcelsSensing( parcels => {
+client.onSensing( ( { parcels } ) => {
 
     // TODO revisit beliefset revision so to trigger option generation only in the case a new parcel is observed
 
@@ -90,7 +90,7 @@ client.onParcelsSensing( parcels => {
         myAgent.push( best_option )
 
 } )
-// client.onAgentsSensing( agentLoop )
+// client.onSensing( ( { agents } ) => agentLoop( agents ) )
 
 
 
@@ -352,7 +352,7 @@ class GoPickUp extends Plan {
         if ( this.stopped ) throw ['stopped']; // if stopped then quit
         await this.subIntention( ['go_to', x, y] );
         if ( this.stopped ) throw ['stopped']; // if stopped then quit
-        await client.pickup()
+        await client.emitPickup()
         if ( this.stopped ) throw ['stopped']; // if stopped then quit
         return true;
     }
@@ -377,10 +377,10 @@ class BlindMove extends Plan {
             // this.log('me', me, 'xy', x, y);
 
             if ( x > me.x )
-                status_x = await client.move('right')
+                status_x = await client.emitMove('right')
                 // status_x = await this.subIntention( 'go_to', {x: me.x+1, y: me.y} );
             else if ( x < me.x )
-                status_x = await client.move('left')
+                status_x = await client.emitMove('left')
                 // status_x = await this.subIntention( 'go_to', {x: me.x-1, y: me.y} );
 
             if (status_x) {
@@ -391,10 +391,10 @@ class BlindMove extends Plan {
             if ( this.stopped ) throw ['stopped']; // if stopped then quit
 
             if ( y > me.y )
-                status_y = await client.move('up')
+                status_y = await client.emitMove('up')
                 // status_x = await this.subIntention( 'go_to', {x: me.x, y: me.y+1} );
             else if ( y < me.y )
-                status_y = await client.move('down')
+                status_y = await client.emitMove('down')
                 // status_x = await this.subIntention( 'go_to', {x: me.x, y: me.y-1} );
 
             if (status_y) {

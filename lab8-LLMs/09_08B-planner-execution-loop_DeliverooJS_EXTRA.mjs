@@ -42,19 +42,20 @@ if (!deliverooUrl || !deliverooToken) {
 const socket = DjsConnect(deliverooUrl, deliverooToken);
 
 const me = {
-  id: null,
-  name: null,
-  x: null,
-  y: null,
+  id: 'null',
+  name: 'null',
+  x: 0,
+  y: 0,
   score: 0,
 };
 
-socket.onYou((you) => {
-  me.id = you.id;
-  me.name = you.name;
-  me.x = you.x;
-  me.y = you.y;
-  me.score = you.score;
+socket.onSensing(({ self }) => {
+  if (!self) return;
+  me.id = self.id;
+  me.name = self.name;
+  me.x = self.x ? self.x : 0;
+  me.y = self.y ? self.y : 0;
+  me.score = self.score;
 });
 
 // ==========================================

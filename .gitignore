@@ -30,3 +30,5 @@ bin
 Deliveroo.js
 
 *.pdf
+
+*/**/tmp

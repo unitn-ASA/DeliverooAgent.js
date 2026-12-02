@@ -58,7 +58,7 @@ client.onSensing( async ( { self: me } ) => {
 
 var layerArrayParcels = Array.from({ length: width }, () => Array(height).fill(0));
 var goal = {x:0, y:0};
-client.onParcelsSensing( async (parcels) => {
+client.onSensing( async ( { parcels } ) => {
   
     // filter parcels
     parcels = parcels
@@ -162,10 +162,10 @@ let bestAction = 'left';
 async function step(qNet) {
 
     // always pick up
-    await client.pickup();
+    await client.emitPickup();
     
     // do bestAction and get back reward and done
-    let ack = await client.move( bestAction );
+    let ack = await client.emitMove( bestAction );
     if ( ack && ack.hasOwnProperty( 'x' ) && ack.hasOwnProperty( 'y' ) ) {
         layerArrayMe[ x ][ y ] = 0;
         x = Math.ceil( ack.x );

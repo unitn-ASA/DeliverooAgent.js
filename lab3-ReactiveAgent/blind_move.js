@@ -99,7 +99,7 @@ socket.onSensing( async ( sensing ) => {
     //             await client.emitMove('up')
     //         else if ( me.y > p.y )
     //             await client.emitMove('down')
-    //         client.pickup();
+    //         client.emitPickup();
     //     }
     // }
 
